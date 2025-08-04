@@ -1,16 +1,89 @@
 import { NextRequest, NextResponse } from "next/server";
-import jwt from "jsonwebtoken";
+import jwt, { JwtPayload } from "jsonwebtoken";
+import { JwksClient } from "jwks-rsa";
 import { prisma } from "@/lib/prisma";
+
+// Initialize JWKS client for Dynamic
+const jwksUrl = `https://app.dynamic.xyz/api/v0/sdk/${process.env.NEXT_PUBLIC_DYNAMIC_ENVIRONMENT_ID}/.well-known/jwks`;
+
+const client = new JwksClient({
+  jwksUri: jwksUrl,
+  rateLimit: true,
+  cache: true,
+  cacheMaxEntries: 5, // Maximum number of cached keys
+  cacheMaxAge: 600000, // Cache duration in milliseconds (10 minutes)
+});
+
+// Function to validate Dynamic JWT
+async function validateDynamicJWT(token: string): Promise<JwtPayload> {
+  try {
+    // Get the signing key from JWKS
+    const signingKey = await client.getSigningKey();
+    const publicKey = signingKey.getPublicKey();
+
+    // Verify the JWT
+    const decodedToken = jwt.verify(token, publicKey, {
+      ignoreExpiration: false,
+    }) as JwtPayload;
+
+    // Check for additional auth requirements
+    if (
+      decodedToken.scopes &&
+      Array.isArray(decodedToken.scopes) &&
+      decodedToken.scopes.includes("requiresAdditionalAuth")
+    ) {
+      throw new Error("Additional verification required");
+    }
+
+    return decodedToken;
+  } catch (error) {
+    console.error("JWT validation error:", error);
+    throw error;
+  }
+}
 
 // POST /api/auth/sync-user - Sync user after Dynamic authentication
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const { userId, email } = body;
+    // Extract JWT from Authorization header
+    const authHeader = request.headers.get("authorization");
+    const token = authHeader?.startsWith("Bearer ")
+      ? authHeader.substring(7)
+      : null;
+
+    if (!token) {
+      return NextResponse.json(
+        { error: "Authorization token required" },
+        { status: 401 }
+      );
+    }
+
+    // Validate the Dynamic JWT
+    let decodedToken: JwtPayload;
+    try {
+      console.log("Validating JWT token...");
+      console.log("JWKS URL:", jwksUrl);
+      decodedToken = await validateDynamicJWT(token);
+      console.log("Token validated successfully:", {
+        sub: decodedToken.sub,
+        email: decodedToken.email,
+      });
+    } catch (error) {
+      console.error("Token validation failed:", error);
+      return NextResponse.json(
+        { error: "Invalid or expired token" },
+        { status: 401 }
+      );
+    }
+
+    console.log(`Decoded token:`, decodedToken);
+
+    const userId = decodedToken.sub || decodedToken.userId;
+    const email = decodedToken.email;
 
     if (!userId) {
       return NextResponse.json(
-        { error: "User ID is required" },
+        { error: "User ID not found in token" },
         { status: 400 }
       );
     }
@@ -70,6 +143,31 @@ export async function POST(request: NextRequest) {
     console.error("Error syncing user:", error);
 
     if (error instanceof Error) {
+      // JWT specific errors
+      if (error.name === "JsonWebTokenError") {
+        return NextResponse.json(
+          { error: "Invalid token format" },
+          { status: 401 }
+        );
+      }
+      if (error.name === "TokenExpiredError") {
+        return NextResponse.json(
+          { error: "Token has expired" },
+          { status: 401 }
+        );
+      }
+      if (error.message.includes("Additional verification required")) {
+        return NextResponse.json({ error: error.message }, { status: 403 });
+      }
+
+      // Database errors
+      if (error.message.includes("unique constraint")) {
+        return NextResponse.json(
+          { error: "User already exists" },
+          { status: 409 }
+        );
+      }
+
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 

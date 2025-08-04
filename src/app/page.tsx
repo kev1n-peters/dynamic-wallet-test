@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { DynamicWidget, useDynamicContext, useIsLoggedIn } from "@dynamic-labs/sdk-react-core";
+import { DynamicWidget, useDynamicContext, useIsLoggedIn, getAuthToken } from "@dynamic-labs/sdk-react-core";
 
 export default function Home() {
   const [errorMessage, setErrorMessage] = useState("");
@@ -16,11 +16,19 @@ export default function Home() {
       if (isAuthenticated && user) {
         setLoading(true);
         try {
+          // Get Dynamic's auth token
+          const authToken = getAuthToken();
+          
+          if (!authToken) {
+            throw new Error("Failed to get authentication token from Dynamic");
+          }
+
           // Sync user with your database
           const response = await fetch("/api/auth/sync-user", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
+              "Authorization": `Bearer ${authToken}`,
             },
             credentials: "include",
             body: JSON.stringify({

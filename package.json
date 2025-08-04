@@ -11,6 +11,8 @@
   "dependencies": {
     "@dynamic-labs/ethereum": "^4.25.9",
     "@dynamic-labs/sdk-react-core": "^4.25.9",
+    "@dynamic-labs/solana": "^4.25.9",
+    "@noble/hashes": "^1.8.0",
     "@prisma/client": "^6.13.0",
     "crypto-browserify": "^3.12.1",
     "dotenv": "^17.2.1",

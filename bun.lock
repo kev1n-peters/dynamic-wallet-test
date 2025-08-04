@@ -6,6 +6,8 @@
       "dependencies": {
         "@dynamic-labs/ethereum": "^4.25.9",
         "@dynamic-labs/sdk-react-core": "^4.25.9",
+        "@dynamic-labs/solana": "^4.25.9",
+        "@noble/hashes": "^1.8.0",
         "@prisma/client": "^6.13.0",
         "crypto-browserify": "^3.12.1",
         "dotenv": "^17.2.1",
@@ -301,6 +303,8 @@
 
     "@dynamic-labs/embedded-wallet-evm": ["@dynamic-labs/embedded-wallet-evm@4.25.9", "", { "dependencies": { "@dynamic-labs/assert-package-version": "4.25.9", "@dynamic-labs/embedded-wallet": "4.25.9", "@dynamic-labs/ethereum-core": "4.25.9", "@dynamic-labs/sdk-api-core": "0.0.728", "@dynamic-labs/types": "4.25.9", "@dynamic-labs/utils": "4.25.9", "@dynamic-labs/wallet-book": "4.25.9", "@dynamic-labs/wallet-connector-core": "4.25.9", "@dynamic-labs/webauthn": "4.25.9", "@turnkey/api-key-stamper": "0.4.3", "@turnkey/iframe-stamper": "2.0.0", "@turnkey/viem": "0.6.2", "@turnkey/webauthn-stamper": "0.5.0" }, "peerDependencies": { "viem": "^2.28.4" } }, "sha512-poTUipmnb1EPuh6pzLrUbJj1R6vz0xAE/50cEM58U+ixPjuz8kU1H+TGH2l0VrYcMVOBuNbotdihrhHN4HKXUQ=="],
 
+    "@dynamic-labs/embedded-wallet-solana": ["@dynamic-labs/embedded-wallet-solana@4.25.9", "", { "dependencies": { "@dynamic-labs/assert-package-version": "4.25.9", "@dynamic-labs/embedded-wallet": "4.25.9", "@dynamic-labs/logger": "4.25.9", "@dynamic-labs/rpc-providers": "4.25.9", "@dynamic-labs/sdk-api-core": "0.0.728", "@dynamic-labs/solana-core": "4.25.9", "@dynamic-labs/types": "4.25.9", "@dynamic-labs/utils": "4.25.9", "@dynamic-labs/wallet-book": "4.25.9", "@dynamic-labs/wallet-connector-core": "4.25.9", "@dynamic-labs/webauthn": "4.25.9", "@solana/web3.js": "1.98.1", "@turnkey/iframe-stamper": "2.0.0", "@turnkey/solana": "1.0.1", "@turnkey/webauthn-stamper": "0.5.0", "eventemitter3": "5.0.1", "viem": "2.29.0" } }, "sha512-4TxsdHGUHo8P0bAizbq6+bZaFec7lDopzYe7q/Gc86Sofi+COjjZzN2bNpOKD0uyQ/nVOdkMUVKzd0M166clbw=="],
+
     "@dynamic-labs/ethereum": ["@dynamic-labs/ethereum@4.25.9", "", { "dependencies": { "@coinbase/wallet-sdk": "4.3.7", "@dynamic-labs/assert-package-version": "4.25.9", "@dynamic-labs/embedded-wallet-evm": "4.25.9", "@dynamic-labs/ethereum-core": "4.25.9", "@dynamic-labs/logger": "4.25.9", "@dynamic-labs/rpc-providers": "4.25.9", "@dynamic-labs/types": "4.25.9", "@dynamic-labs/utils": "4.25.9", "@dynamic-labs/waas-evm": "4.25.9", "@dynamic-labs/wallet-book": "4.25.9", "@dynamic-labs/wallet-connector-core": "4.25.9", "@metamask/sdk": "0.33.0", "@walletconnect/ethereum-provider": "2.19.1", "buffer": "6.0.3", "eventemitter3": "5.0.1" }, "peerDependencies": { "viem": "^2.28.4" } }, "sha512-6JyEcE8IFOGGe7KGW+thG9DBou/DJmDkhWABlF4W+4nl09AaJFGGlPwtyph9+kNZ6tb2euf4UP7HYG7jKNzhKQ=="],
 
     "@dynamic-labs/ethereum-core": ["@dynamic-labs/ethereum-core@4.25.9", "", { "dependencies": { "@dynamic-labs/assert-package-version": "4.25.9", "@dynamic-labs/logger": "4.25.9", "@dynamic-labs/rpc-providers": "4.25.9", "@dynamic-labs/sdk-api-core": "0.0.728", "@dynamic-labs/types": "4.25.9", "@dynamic-labs/utils": "4.25.9", "@dynamic-labs/wallet-book": "4.25.9", "@dynamic-labs/wallet-connector-core": "4.25.9" }, "peerDependencies": { "viem": "^2.28.4" } }, "sha512-ovVSJKJeLi2eycAAXOH9Iy3PaIIt2C87ZN/YEWE0CmghXf5/5/8HOCyImvTewc3/91H7A1x8Ax+4pCp/5DUkTA=="],
@@ -319,6 +323,8 @@
 
     "@dynamic-labs/sdk-react-core": ["@dynamic-labs/sdk-react-core@4.25.9", "", { "dependencies": { "@dynamic-labs-sdk/client": "0.0.1-alpha.19", "@dynamic-labs/assert-package-version": "4.25.9", "@dynamic-labs/iconic": "4.25.9", "@dynamic-labs/logger": "4.25.9", "@dynamic-labs/multi-wallet": "4.25.9", "@dynamic-labs/rpc-providers": "4.25.9", "@dynamic-labs/sdk-api-core": "0.0.728", "@dynamic-labs/store": "4.25.9", "@dynamic-labs/types": "4.25.9", "@dynamic-labs/utils": "4.25.9", "@dynamic-labs/wallet-book": "4.25.9", "@dynamic-labs/wallet-connector-core": "4.25.9", "@hcaptcha/react-hcaptcha": "1.4.4", "@thumbmarkjs/thumbmarkjs": "0.16.0", "bs58": "5.0.0", "country-list": "2.3.0", "eventemitter3": "5.0.1", "formik": "2.2.9", "i18next": "23.4.6", "qrcode": "1.5.1", "react-focus-lock": "2.13.6", "react-i18next": "13.5.0", "react-international-phone": "4.5.0", "yup": "0.32.11" }, "peerDependencies": { "react": ">=18.0.0 <20.0.0", "react-dom": ">=18.0.0 <20.0.0" } }, "sha512-0CSYUF/KKN0UuFsxZaDRnrCa/BlYSBKEP483PCqG77zDjwVHIqQSivwFQI0DZIiAVgvj8PpWdf3aTqeTw1sk9g=="],
 
+    "@dynamic-labs/solana": ["@dynamic-labs/solana@4.25.9", "", { "dependencies": { "@dynamic-labs/assert-package-version": "4.25.9", "@dynamic-labs/embedded-wallet-solana": "4.25.9", "@dynamic-labs/logger": "4.25.9", "@dynamic-labs/rpc-providers": "4.25.9", "@dynamic-labs/sdk-api-core": "0.0.728", "@dynamic-labs/solana-core": "4.25.9", "@dynamic-labs/types": "4.25.9", "@dynamic-labs/utils": "4.25.9", "@dynamic-labs/waas-svm": "4.25.9", "@dynamic-labs/wallet-book": "4.25.9", "@dynamic-labs/wallet-connector-core": "4.25.9", "@solana/web3.js": "1.98.1", "@wallet-standard/app": "1.0.1", "@wallet-standard/base": "1.0.1", "@wallet-standard/experimental-features": "0.1.1", "@wallet-standard/features": "1.0.3", "bs58": "5.0.0", "tweetnacl": "1.0.3" } }, "sha512-k2l/CIM0YdITc8fzIipmDBczKqwRSyEbX4Mp1977aHJ3bSDHHVVi9SHDhyzkBoJYX6GLK6NGUixSeaWWYqxAWQ=="],
+
     "@dynamic-labs/solana-core": ["@dynamic-labs/solana-core@4.25.9", "", { "dependencies": { "@dynamic-labs/assert-package-version": "4.25.9", "@dynamic-labs/rpc-providers": "4.25.9", "@dynamic-labs/sdk-api-core": "0.0.728", "@dynamic-labs/types": "4.25.9", "@dynamic-labs/utils": "4.25.9", "@dynamic-labs/wallet-book": "4.25.9", "@dynamic-labs/wallet-connector-core": "4.25.9", "@solana/spl-token": "0.4.12", "@solana/web3.js": "1.98.1", "eventemitter3": "5.0.1" } }, "sha512-wBgb5Oo0x7cwR8lqLWzAglrAD/YiAFmbXbAUwqleY02qFOksObdSGKDn2ad4mIzKsNXiA/Kl8Bh1AoEfZqyYuA=="],
 
     "@dynamic-labs/store": ["@dynamic-labs/store@4.25.9", "", { "dependencies": { "@dynamic-labs/assert-package-version": "4.25.9", "@dynamic-labs/logger": "4.25.9" } }, "sha512-dzNTcVyTGd6+9uOnBN57+1vFNV6vQsG4PI25L9495HaTBVPcawPHeWqBfufGdhcFYihzvhEMkOe7wFePKhsXbw=="],
@@ -332,6 +338,8 @@
     "@dynamic-labs/waas": ["@dynamic-labs/waas@4.25.9", "", { "dependencies": { "@dynamic-labs-wallet/browser-wallet-client": "0.0.124", "@dynamic-labs/assert-package-version": "4.25.9", "@dynamic-labs/ethereum-core": "4.25.9", "@dynamic-labs/sdk-api-core": "0.0.728", "@dynamic-labs/solana-core": "4.25.9", "@dynamic-labs/sui-core": "4.25.9", "@dynamic-labs/utils": "4.25.9", "@dynamic-labs/wallet-book": "4.25.9" } }, "sha512-F/VoQaI7Pn91WhBMrRIRUgFx2qjA7ODXl1O2qcglUszUZWphRBSNj8bBznc1Hp/EJxZ4R/Y924QASufeOqWlNg=="],
 
     "@dynamic-labs/waas-evm": ["@dynamic-labs/waas-evm@4.25.9", "", { "dependencies": { "@dynamic-labs/assert-package-version": "4.25.9", "@dynamic-labs/ethereum-core": "4.25.9", "@dynamic-labs/logger": "4.25.9", "@dynamic-labs/sdk-api-core": "0.0.728", "@dynamic-labs/types": "4.25.9", "@dynamic-labs/utils": "4.25.9", "@dynamic-labs/waas": "4.25.9", "@dynamic-labs/wallet-connector-core": "4.25.9", "viem": "^2.28.4" } }, "sha512-JRbd/3M3R86DTBZ6WcB+LiswL/yGKCjcNEBjPWDQ2A20U8C2yghAwfe9YLwBxLR3y6rUtQAsD/FugIblj0mwxA=="],
+
+    "@dynamic-labs/waas-svm": ["@dynamic-labs/waas-svm@4.25.9", "", { "dependencies": { "@dynamic-labs/assert-package-version": "4.25.9", "@dynamic-labs/logger": "4.25.9", "@dynamic-labs/rpc-providers": "4.25.9", "@dynamic-labs/sdk-api-core": "0.0.728", "@dynamic-labs/solana-core": "4.25.9", "@dynamic-labs/types": "4.25.9", "@dynamic-labs/utils": "4.25.9", "@dynamic-labs/waas": "4.25.9", "@dynamic-labs/wallet-connector-core": "4.25.9", "@solana/web3.js": "1.98.1", "bs58": "5.0.0", "eventemitter3": "5.0.1" } }, "sha512-Gvy6eteVSGoWYOx7jUZhoQrHcjnfVZcNdVVjBrHx3PLWwn50TgItJYk6jPzFIHac+lIpSITQJu1hddfSGBZXLg=="],
 
     "@dynamic-labs/wallet-book": ["@dynamic-labs/wallet-book@4.25.9", "", { "dependencies": { "@dynamic-labs/assert-package-version": "4.25.9", "@dynamic-labs/iconic": "4.25.9", "@dynamic-labs/logger": "4.25.9", "@dynamic-labs/utils": "4.25.9", "eventemitter3": "5.0.1", "util": "0.12.5", "zod": "4.0.5" }, "peerDependencies": { "react": ">=18.0.0 <20.0.0", "react-dom": ">=18.0.0 <20.0.0" } }, "sha512-Lcn67QAFoeqUZpdsCl2nodG40/Pqf9IwBMNXYEvXIi/9HunnwOmouchgEo8rNYFX3PjXtsaeozxJd0IWkIEwEQ=="],
 
@@ -729,6 +737,8 @@
 
     "@turnkey/sdk-server": ["@turnkey/sdk-server@1.5.0", "", { "dependencies": { "@turnkey/api-key-stamper": "0.4.3", "@turnkey/http": "2.15.0", "buffer": "^6.0.3", "cross-fetch": "^3.1.5", "elliptic": "^6.5.5" } }, "sha512-tBvo6tZkc/HMLdI+wz2fucaFq0sVBeGAeF7lCaWDvgvCm7OUcXjoB8WtOxFkM3ycAZwnbwG/MDIQEYc52z4/lg=="],
 
+    "@turnkey/solana": ["@turnkey/solana@1.0.1", "", { "dependencies": { "@solana/web3.js": "^1.88.1", "@turnkey/http": "2.15.0", "@turnkey/sdk-browser": "1.8.0", "@turnkey/sdk-server": "1.5.0" } }, "sha512-SjA908ahAYTSatTNOk97qe5fWHGLrR2siM9SxCTEH8a3pjrtTyzqVM7vcB8y+c4RDG1IjG4j8qGK467JM/Da4Q=="],
+
     "@turnkey/viem": ["@turnkey/viem@0.6.2", "", { "dependencies": { "@turnkey/api-key-stamper": "0.4.3", "@turnkey/http": "2.15.0", "@turnkey/sdk-browser": "1.8.0", "@turnkey/sdk-server": "1.5.0", "cross-fetch": "^4.0.0", "typescript": "^5.1" }, "peerDependencies": { "viem": "^1.16.6 || ^2.1.1" } }, "sha512-NFo8LT3LeXOt8roTQYU9OJCqXjz9UoNd54kNwMFH99z8CTHRLeWEK1BAxY2WJaVc3VUC1kWm3j47uDQ+mYjfGA=="],
 
     "@turnkey/webauthn-stamper": ["@turnkey/webauthn-stamper@0.5.0", "", { "dependencies": { "sha256-uint8array": "^0.10.7" } }, "sha512-iUbTUwD4f4ibdLy5PWWb7ITEz4S4VAP9/mNjFhoRY3cKVVTDfmykrVTKjPOIHWzDgAmLtgrLvySIIC9ZBVENBw=="],
@@ -859,15 +869,17 @@
 
     "@vue/shared": ["@vue/shared@3.5.18", "", {}, "sha512-cZy8Dq+uuIXbxCZpuLd2GJdeSO/lIzIspC2WtkqIpje5QyFbvLaI5wZtdUjLHjGZrlVX6GilejatWwVYYRc8tA=="],
 
-    "@wallet-standard/app": ["@wallet-standard/app@1.1.0", "", { "dependencies": { "@wallet-standard/base": "^1.1.0" } }, "sha512-3CijvrO9utx598kjr45hTbbeeykQrQfKmSnxeWOgU25TOEpvcipD/bYDQWIqUv1Oc6KK4YStokSMu/FBNecGUQ=="],
+    "@wallet-standard/app": ["@wallet-standard/app@1.0.1", "", { "dependencies": { "@wallet-standard/base": "^1.0.1" } }, "sha512-LnLYq2Vy2guTZ8GQKKSXQK3+FRGPil75XEdkZqE6fiLixJhZJoJa5hT7lXxwe0ykVTt9LEThdTbOpT7KadS26Q=="],
 
-    "@wallet-standard/base": ["@wallet-standard/base@1.1.0", "", {}, "sha512-DJDQhjKmSNVLKWItoKThJS+CsJQjR9AOBOirBVT1F9YpRyC9oYHE+ZnSf8y8bxUphtKqdQMPVQ2mHohYdRvDVQ=="],
+    "@wallet-standard/base": ["@wallet-standard/base@1.0.1", "", {}, "sha512-1To3ekMfzhYxe0Yhkpri+Fedq0SYcfrOfJi3vbLjMwF2qiKPjTGLwZkf2C9ftdQmxES+hmxhBzTwF4KgcOwf8w=="],
 
     "@wallet-standard/core": ["@wallet-standard/core@1.1.0", "", { "dependencies": { "@wallet-standard/app": "^1.1.0", "@wallet-standard/base": "^1.1.0", "@wallet-standard/errors": "^0.1.0", "@wallet-standard/features": "^1.1.0", "@wallet-standard/wallet": "^1.1.0" } }, "sha512-v2W5q/NlX1qkn2q/JOXQT//pOAdrhz7+nOcO2uiH9+a0uvreL+sdWWqkhFmMcX+HEBjaibdOQMUoIfDhOGX4XA=="],
 
     "@wallet-standard/errors": ["@wallet-standard/errors@0.1.1", "", { "dependencies": { "chalk": "^5.4.1", "commander": "^13.1.0" }, "bin": { "errors": "bin/cli.mjs" } }, "sha512-V8Ju1Wvol8i/VDyQOHhjhxmMVwmKiwyxUZBnHhtiPZJTWY0U/Shb2iEWyGngYEbAkp2sGTmEeNX1tVyGR7PqNw=="],
 
-    "@wallet-standard/features": ["@wallet-standard/features@1.1.0", "", { "dependencies": { "@wallet-standard/base": "^1.1.0" } }, "sha512-hiEivWNztx73s+7iLxsuD1sOJ28xtRix58W7Xnz4XzzA/pF0+aicnWgjOdA10doVDEDZdUuZCIIqG96SFNlDUg=="],
+    "@wallet-standard/experimental-features": ["@wallet-standard/experimental-features@0.1.1", "", { "dependencies": { "@wallet-standard/base": "^1.0.1" } }, "sha512-WKtnET1okeDACTbxmePGOGaIUrGvlu/DestLZvZ/ddFpUKw7nokkbinX/gHzsuAC9WGtLyhqLSppAHzN+vAAaQ=="],
+
+    "@wallet-standard/features": ["@wallet-standard/features@1.0.3", "", { "dependencies": { "@wallet-standard/base": "^1.0.1" } }, "sha512-m8475I6W5LTatTZuUz5JJNK42wFRgkJTB0I9tkruMwfqBF2UN2eomkYNVf9RbrsROelCRzSFmugqjKZBFaubsA=="],
 
     "@wallet-standard/wallet": ["@wallet-standard/wallet@1.1.0", "", { "dependencies": { "@wallet-standard/base": "^1.1.0" } }, "sha512-Gt8TnSlDZpAl+RWOOAB/kuvC7RpcdWAlFbHNoi4gsXsfaWa1QCT6LBcfIYTPdOZC9OVZUDwqGuGAcqZejDmHjg=="],
 
@@ -2327,6 +2339,8 @@
 
     "tslib": ["tslib@2.8.1", "", {}, "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w=="],
 
+    "tweetnacl": ["tweetnacl@1.0.3", "", {}, "sha512-6rt+RN7aOi1nGMyC4Xa5DdYiukl2UWCbcJft7YhxReBGQD7OAM8Pbxw6YMo4r2diNEA8FEmu32YOn9rhaiE5yw=="],
+
     "type-check": ["type-check@0.4.0", "", { "dependencies": { "prelude-ls": "^1.2.1" } }, "sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew=="],
 
     "type-detect": ["type-detect@4.0.8", "", {}, "sha512-0fr/mIH1dlO+x7TlcMy+bIDqKPsw/70tVyeHW787goQjhmqaZe10uwLujubK9q9Lg6Fiho1KUKDYz0Z7k7g5/g=="],
@@ -2481,6 +2495,8 @@
 
     "@dynamic-labs-wallet/core/uuid": ["uuid@11.1.0", "", { "bin": { "uuid": "dist/esm/bin/uuid" } }, "sha512-0/A9rDy9P7cJ+8w1c9WD9V//9Wj15Ce2MPz8Ri6032usz+NfePxx5AcN3bN+r6ZL6jEo066/yNYB3tn4pQEx+A=="],
 
+    "@dynamic-labs/embedded-wallet-solana/viem": ["viem@2.29.0", "", { "dependencies": { "@noble/curves": "1.8.2", "@noble/hashes": "1.7.2", "@scure/bip32": "1.6.2", "@scure/bip39": "1.5.4", "abitype": "1.0.8", "isows": "1.0.6", "ox": "0.6.9", "ws": "8.18.1" }, "peerDependencies": { "typescript": ">=5.0.4" }, "optionalPeers": ["typescript"] }, "sha512-N6GeIuuay/spDyw+5FbSuNIkVN0da+jGOjdlC0bdatIN+N0jtOf9Zfj0pbXgpIJGwnM9ocxzTRt0HZVbHBdL2Q=="],
+
     "@dynamic-labs/iconic/sharp": ["sharp@0.33.5", "", { "dependencies": { "color": "^4.2.3", "detect-libc": "^2.0.3", "semver": "^7.6.3" }, "optionalDependencies": { "@img/sharp-darwin-arm64": "0.33.5", "@img/sharp-darwin-x64": "0.33.5", "@img/sharp-libvips-darwin-arm64": "1.0.4", "@img/sharp-libvips-darwin-x64": "1.0.4", "@img/sharp-libvips-linux-arm": "1.0.5", "@img/sharp-libvips-linux-arm64": "1.0.4", "@img/sharp-libvips-linux-s390x": "1.0.4", "@img/sharp-libvips-linux-x64": "1.0.4", "@img/sharp-libvips-linuxmusl-arm64": "1.0.4", "@img/sharp-libvips-linuxmusl-x64": "1.0.4", "@img/sharp-linux-arm": "0.33.5", "@img/sharp-linux-arm64": "0.33.5", "@img/sharp-linux-s390x": "0.33.5", "@img/sharp-linux-x64": "0.33.5", "@img/sharp-linuxmusl-arm64": "0.33.5", "@img/sharp-linuxmusl-x64": "0.33.5", "@img/sharp-wasm32": "0.33.5", "@img/sharp-win32-ia32": "0.33.5", "@img/sharp-win32-x64": "0.33.5" } }, "sha512-haPVm1EkS9pgvHrQ/F3Xy+hgcuMV0Wm9vfIBSiwZ05k+xgb0PkBQpGsAA/oWdDobNaZTH5ppvHtzCFbnSEwHVw=="],
 
     "@dynamic-labs/multi-wallet/tslib": ["tslib@2.4.1", "", {}, "sha512-tGyy4dAjRIEwI7BzsB0lynWgOpfqjUdq91XXAlIWD2OwKBH7oCl/GZG/HT4BOHrTlPMOASlMQ7veyTqpmRcrNA=="],
@@ -2593,9 +2609,23 @@
 
     "@typescript-eslint/typescript-estree/minimatch": ["minimatch@9.0.5", "", { "dependencies": { "brace-expansion": "^2.0.1" } }, "sha512-G6T0ZX48xgozx7587koeX9Ys2NYy6Gmv//P89sEte9V9whIapMNF4idKxnW2QtCcLiTWlb/wfCabAtAFWhhBow=="],
 
+    "@wallet-standard/app/@wallet-standard/base": ["@wallet-standard/base@1.1.0", "", {}, "sha512-DJDQhjKmSNVLKWItoKThJS+CsJQjR9AOBOirBVT1F9YpRyC9oYHE+ZnSf8y8bxUphtKqdQMPVQ2mHohYdRvDVQ=="],
+
+    "@wallet-standard/core/@wallet-standard/app": ["@wallet-standard/app@1.1.0", "", { "dependencies": { "@wallet-standard/base": "^1.1.0" } }, "sha512-3CijvrO9utx598kjr45hTbbeeykQrQfKmSnxeWOgU25TOEpvcipD/bYDQWIqUv1Oc6KK4YStokSMu/FBNecGUQ=="],
+
+    "@wallet-standard/core/@wallet-standard/base": ["@wallet-standard/base@1.1.0", "", {}, "sha512-DJDQhjKmSNVLKWItoKThJS+CsJQjR9AOBOirBVT1F9YpRyC9oYHE+ZnSf8y8bxUphtKqdQMPVQ2mHohYdRvDVQ=="],
+
+    "@wallet-standard/core/@wallet-standard/features": ["@wallet-standard/features@1.1.0", "", { "dependencies": { "@wallet-standard/base": "^1.1.0" } }, "sha512-hiEivWNztx73s+7iLxsuD1sOJ28xtRix58W7Xnz4XzzA/pF0+aicnWgjOdA10doVDEDZdUuZCIIqG96SFNlDUg=="],
+
     "@wallet-standard/errors/chalk": ["chalk@5.5.0", "", {}, "sha512-1tm8DTaJhPBG3bIkVeZt1iZM9GfSX2lzOeDVZH9R9ffRHpmHvxZ/QhgQH/aDTkswQVt+YHdXAdS/In/30OjCbg=="],
 
     "@wallet-standard/errors/commander": ["commander@13.1.0", "", {}, "sha512-/rFeCpNJQbhSZjGVwO9RFV3xPqbnERS8MmIQzCtD/zl6gpJuV/bMLuN92oG3F7d8oDEHHRrujSXNUr8fpjntKw=="],
+
+    "@wallet-standard/experimental-features/@wallet-standard/base": ["@wallet-standard/base@1.1.0", "", {}, "sha512-DJDQhjKmSNVLKWItoKThJS+CsJQjR9AOBOirBVT1F9YpRyC9oYHE+ZnSf8y8bxUphtKqdQMPVQ2mHohYdRvDVQ=="],
+
+    "@wallet-standard/features/@wallet-standard/base": ["@wallet-standard/base@1.1.0", "", {}, "sha512-DJDQhjKmSNVLKWItoKThJS+CsJQjR9AOBOirBVT1F9YpRyC9oYHE+ZnSf8y8bxUphtKqdQMPVQ2mHohYdRvDVQ=="],
+
+    "@wallet-standard/wallet/@wallet-standard/base": ["@wallet-standard/base@1.1.0", "", {}, "sha512-DJDQhjKmSNVLKWItoKThJS+CsJQjR9AOBOirBVT1F9YpRyC9oYHE+ZnSf8y8bxUphtKqdQMPVQ2mHohYdRvDVQ=="],
 
     "@walletconnect/environment/tslib": ["tslib@1.14.1", "", {}, "sha512-Xni35NKzjgMrwevysHTCArtLDpPvye8zV/0E4EyYn43P7/7qvQwPh9BGkHewbMulVntbigmcT7rdX3BNo9wRJg=="],
 
@@ -2823,6 +2853,20 @@
 
     "@babel/helper-compilation-targets/lru-cache/yallist": ["yallist@3.1.1", "", {}, "sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g=="],
 
+    "@dynamic-labs/embedded-wallet-solana/viem/@noble/curves": ["@noble/curves@1.8.2", "", { "dependencies": { "@noble/hashes": "1.7.2" } }, "sha512-vnI7V6lFNe0tLAuJMu+2sX+FcL14TaCWy1qiczg1VwRmPrpQCdq5ESXQMqUc2tluRNf6irBXrWbl1mGN8uaU/g=="],
+
+    "@dynamic-labs/embedded-wallet-solana/viem/@noble/hashes": ["@noble/hashes@1.7.2", "", {}, "sha512-biZ0NUSxyjLLqo6KxEJ1b+C2NAx0wtDoFvCaXHGgUkeHzf3Xc1xKumFKREuT7f7DARNZ/slvYUwFG6B0f2b6hQ=="],
+
+    "@dynamic-labs/embedded-wallet-solana/viem/@scure/bip32": ["@scure/bip32@1.6.2", "", { "dependencies": { "@noble/curves": "~1.8.1", "@noble/hashes": "~1.7.1", "@scure/base": "~1.2.2" } }, "sha512-t96EPDMbtGgtb7onKKqxRLfE5g05k7uHnHRM2xdE6BP/ZmxaLtPek4J4KfVn/90IQNrU1IOAqMgiDtUdtbe3nw=="],
+
+    "@dynamic-labs/embedded-wallet-solana/viem/@scure/bip39": ["@scure/bip39@1.5.4", "", { "dependencies": { "@noble/hashes": "~1.7.1", "@scure/base": "~1.2.4" } }, "sha512-TFM4ni0vKvCfBpohoh+/lY05i9gRbSwXWngAsF4CABQxoaOHijxuaZ2R6cStDQ5CHtHO9aGJTr4ksVJASRRyMA=="],
+
+    "@dynamic-labs/embedded-wallet-solana/viem/isows": ["isows@1.0.6", "", { "peerDependencies": { "ws": "*" } }, "sha512-lPHCayd40oW98/I0uvgaHKWCSvkzY27LjWLbtzOm64yQ+G3Q5npjjbdppU65iZXkK1Zt+kH9pfegli0AYfwYYw=="],
+
+    "@dynamic-labs/embedded-wallet-solana/viem/ox": ["ox@0.6.9", "", { "dependencies": { "@adraffy/ens-normalize": "^1.10.1", "@noble/curves": "^1.6.0", "@noble/hashes": "^1.5.0", "@scure/bip32": "^1.5.0", "@scure/bip39": "^1.4.0", "abitype": "^1.0.6", "eventemitter3": "5.0.1" }, "peerDependencies": { "typescript": ">=5.4.0" }, "optionalPeers": ["typescript"] }, "sha512-wi5ShvzE4eOcTwQVsIPdFr+8ycyX+5le/96iAJutaZAvCes1J0+RvpEPg5QDPDiaR0XQQAvZVl7AwqQcINuUug=="],
+
+    "@dynamic-labs/embedded-wallet-solana/viem/ws": ["ws@8.18.1", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-RKW2aJZMXeMxVpnZ6bck+RswznaxmzdULiBr6KY7XkTnW8uvt0iT9H5DkHUChXrc+uurzwa0rVI16n/Xzjdz1w=="],
+
     "@dynamic-labs/iconic/sharp/@img/sharp-darwin-arm64": ["@img/sharp-darwin-arm64@0.33.5", "", { "optionalDependencies": { "@img/sharp-libvips-darwin-arm64": "1.0.4" }, "os": "darwin", "cpu": "arm64" }, "sha512-UT4p+iz/2H4twwAoLCqfA9UH5pI6DggwKEGuaPy7nCVQ8ZsiY5PIcrRvD1DzuY3qYL07NtIQcWnBSY/heikIFQ=="],
 
     "@dynamic-labs/iconic/sharp/@img/sharp-darwin-x64": ["@img/sharp-darwin-x64@0.33.5", "", { "optionalDependencies": { "@img/sharp-libvips-darwin-x64": "1.0.4" }, "os": "darwin", "cpu": "x64" }, "sha512-fyHac4jIc1ANYGRDxtiqelIbdWkIuQaI84Mv45KvGRRxSAa7o7d1ZKAOBaYbnepLC1WqxfpimdeWfvqqSGwR2Q=="],
@@ -2989,6 +3033,20 @@
 
     "yargs/find-up/locate-path": ["locate-path@5.0.0", "", { "dependencies": { "p-locate": "^4.1.0" } }, "sha512-t7hw9pI+WvuwNJXwk5zVHpyhIqzg2qTlklJOf0mVxGSbe3Fp2VieZcduNYjaLDoy6p9uGpQEGWG87WpMKlNq8g=="],
 
+    "@dynamic-labs/embedded-wallet-solana/viem/@scure/bip32/@noble/curves": ["@noble/curves@1.8.1", "", { "dependencies": { "@noble/hashes": "1.7.1" } }, "sha512-warwspo+UYUPep0Q+vtdVB4Ugn8GGQj8iyB3gnRWsztmUHTI3S1nhdiWNsPUGL0vud7JlRRk1XEu7Lq1KGTnMQ=="],
+
+    "@dynamic-labs/embedded-wallet-solana/viem/@scure/bip32/@noble/hashes": ["@noble/hashes@1.7.1", "", {}, "sha512-B8XBPsn4vT/KJAGqDzbwztd+6Yte3P4V7iafm24bxgDe/mlRuK6xmWPuCNrKt2vDafZ8MfJLlchDG/vYafQEjQ=="],
+
+    "@dynamic-labs/embedded-wallet-solana/viem/@scure/bip39/@noble/hashes": ["@noble/hashes@1.7.1", "", {}, "sha512-B8XBPsn4vT/KJAGqDzbwztd+6Yte3P4V7iafm24bxgDe/mlRuK6xmWPuCNrKt2vDafZ8MfJLlchDG/vYafQEjQ=="],
+
+    "@dynamic-labs/embedded-wallet-solana/viem/ox/@noble/curves": ["@noble/curves@1.9.5", "", { "dependencies": { "@noble/hashes": "1.8.0" } }, "sha512-IHiC8xU74NLKg7gNmwMbUVtqqZy9OWKphTAChESCgsXI5NTK6n3ewOFXrj4Dxal/Ml8D3msbPIHfpHLwv50Q2w=="],
+
+    "@dynamic-labs/embedded-wallet-solana/viem/ox/@noble/hashes": ["@noble/hashes@1.8.0", "", {}, "sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A=="],
+
+    "@dynamic-labs/embedded-wallet-solana/viem/ox/@scure/bip32": ["@scure/bip32@1.7.0", "", { "dependencies": { "@noble/curves": "~1.9.0", "@noble/hashes": "~1.8.0", "@scure/base": "~1.2.5" } }, "sha512-E4FFX/N3f4B80AKWp5dP6ow+flD1LQZo/w8UnLGYZO674jS6YnYeepycOOksv+vLPSpgN35wgKgy+ybfTb2SMw=="],
+
+    "@dynamic-labs/embedded-wallet-solana/viem/ox/@scure/bip39": ["@scure/bip39@1.6.0", "", { "dependencies": { "@noble/hashes": "~1.8.0", "@scure/base": "~1.2.5" } }, "sha512-+lF0BbLiJNwVlev4eKelw1WWLaiKXw7sSl8T6FvBlWkdX+94aGJ4o8XjUdlyhTCjd8c+B3KT3JfS8P0bLRNU6A=="],
+
     "@react-native-community/cli/find-up/locate-path/p-locate": ["p-locate@4.1.0", "", { "dependencies": { "p-limit": "^2.2.0" } }, "sha512-R79ZZ/0wAxKGu3oYMlz8jy/kbhsNrS7SKZ7PxEHBgJ5+F2mtFW2fK2cOtBh1cHYkQsbzFV7I+EoRKe6Yt0oK7A=="],
 
     "@solana/codecs/@solana/codecs-core/@solana/errors/chalk": ["chalk@5.5.0", "", {}, "sha512-1tm8DTaJhPBG3bIkVeZt1iZM9GfSX2lzOeDVZH9R9ffRHpmHvxZ/QhgQH/aDTkswQVt+YHdXAdS/In/30OjCbg=="],
@@ -3018,6 +3076,8 @@
     "slice-ansi/ansi-styles/color-convert/color-name": ["color-name@1.1.3", "", {}, "sha512-72fSenhMw2HZMTVHeCA9KCmpEIbzWiQsjN+BHcBbS9vr1mtt+vJjPdksIBNUmKAW8TFUDPJK5SUU3QhE9NEXDw=="],
 
     "yargs/find-up/locate-path/p-locate": ["p-locate@4.1.0", "", { "dependencies": { "p-limit": "^2.2.0" } }, "sha512-R79ZZ/0wAxKGu3oYMlz8jy/kbhsNrS7SKZ7PxEHBgJ5+F2mtFW2fK2cOtBh1cHYkQsbzFV7I+EoRKe6Yt0oK7A=="],
+
+    "@dynamic-labs/embedded-wallet-solana/viem/ox/@scure/bip32/@noble/curves": ["@noble/curves@1.9.0", "", { "dependencies": { "@noble/hashes": "1.8.0" } }, "sha512-7YDlXiNMdO1YZeH6t/kvopHHbIZzlxrCV9WLqCY6QhcXOoXiNCMDqJIglZ9Yjx5+w7Dz30TITFrlTjnRg7sKEg=="],
 
     "@react-native-community/cli/find-up/locate-path/p-locate/p-limit": ["p-limit@2.3.0", "", { "dependencies": { "p-try": "^2.0.0" } }, "sha512-//88mFWSJx8lxCzwdAABTJL2MyWB12+eIY7MDL2SqLmAkeKU9qxRvWuSyTjm3FUmpBEMuFfckAIqEaVGUDxb6w=="],
 

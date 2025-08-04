@@ -1,0 +1,47 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String          @id @default(cuid())
+  name              String?
+  email             String?         @unique
+  emailVerified     DateTime?
+  turnkeySubOrgId   String?         @unique // Turnkey sub-organization ID
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  wallets           Wallet[]
+}
+
+model Wallet {
+  id          String      @id @default(cuid())
+  address     String      @unique
+  chainId     Int         @default(1) // Ethereum mainnet by default
+  walletType  WalletType  @default(EXTERNAL)
+  label       String?     // Optional label for the wallet
+  isActive    Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  
+  // Foreign key relationship
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([address])
+}
+
+enum WalletType {
+  EXTERNAL    // MetaMask, WalletConnect, etc.
+  EMBEDDED    // Embedded wallet
+  SMART       // Smart contract wallet
+}

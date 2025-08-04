@@ -2,32 +2,37 @@ import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { prisma } from "@/lib/prisma";
 
-// POST /api/auth/sync-user - Sync user after Turnkey authentication
+// POST /api/auth/sync-user - Sync user after Dynamic authentication
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { organizationId, userId } = body;
+    const { userId, email } = body;
 
-    if (!organizationId || !userId) {
+    if (!userId) {
       return NextResponse.json(
-        { error: "Organization ID and User ID are required" },
+        { error: "User ID is required" },
         { status: 400 }
       );
     }
 
     // Check if user already exists in our database
     let user = await prisma.user.findUnique({
-      where: { turnkeySubOrgId: organizationId },
+      where: { dynamicUserId: userId },
     });
 
     if (!user) {
       // Create new user in our database
       user = await prisma.user.create({
         data: {
-          turnkeySubOrgId: organizationId,
-          // Note: We don't have email from the session,
-          // but it's optional in our schema
+          dynamicUserId: userId,
+          email: email || null,
         },
+      });
+    } else if (email && user.email !== email) {
+      // Update email if it has changed
+      user = await prisma.user.update({
+        where: { id: user.id },
+        data: { email },
       });
     }
 
@@ -35,8 +40,7 @@ export async function POST(request: NextRequest) {
     const sessionToken = jwt.sign(
       {
         userId: user.id,
-        turnkeySubOrgId: organizationId,
-        turnkeyUserId: userId,
+        dynamicUserId: userId,
       },
       process.env.JWT_SECRET!,
       { expiresIn: "24h" }
@@ -49,7 +53,7 @@ export async function POST(request: NextRequest) {
         id: user.id,
         email: user.email,
         name: user.name,
-        turnkeySubOrgId: user.turnkeySubOrgId,
+        dynamicUserId: user.dynamicUserId,
       },
     });
 

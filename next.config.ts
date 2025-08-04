@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
       minimize: false,
     };
 
+    // Add polyfill externals for Dynamic
+    config.externals.push("pino-pretty", "lokijs", "encoding");
+
     return config;
   },
 

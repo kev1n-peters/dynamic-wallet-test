@@ -20,8 +20,7 @@ docker_build(
     dockerfile='./Dockerfile',
     # Pass build-time environment variables from .env file
     build_args={
-        'NEXT_PUBLIC_ORGANIZATION_ID': os.getenv('NEXT_PUBLIC_ORGANIZATION_ID', ''),
-        'NEXT_PUBLIC_BASE_URL': os.getenv('NEXT_PUBLIC_BASE_URL', 'https://api.turnkey.com'),
+        'NEXT_PUBLIC_DYNAMIC_ENVIRONMENT_ID': os.getenv('NEXT_PUBLIC_DYNAMIC_ENVIRONMENT_ID', ''),
     },
     # Only rebuild when these files change (for better performance)
     only=[

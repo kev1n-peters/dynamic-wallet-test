@@ -16,7 +16,7 @@ model User {
   name              String?
   email             String?         @unique
   emailVerified     DateTime?
-  turnkeySubOrgId   String?         @unique // Turnkey sub-organization ID
+  dynamicUserId     String?         @unique // Dynamic user ID
   createdAt         DateTime        @default(now())
   updatedAt         DateTime        @updatedAt
   wallets           Wallet[]

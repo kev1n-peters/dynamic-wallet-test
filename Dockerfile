@@ -4,8 +4,15 @@ FROM oven/bun:1
 # Set working directory
 WORKDIR /app
 
-# Install OpenSSL for Prisma compatibility
-RUN apt-get update -y && apt-get install -y openssl && rm -rf /var/lib/apt/lists/*
+# Install OpenSSL for Prisma compatibility and build tools for native dependencies
+RUN apt-get update -y && apt-get install -y \
+    openssl \
+    python3 \
+    python3-pip \
+    make \
+    g++ \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
 
 # Copy package files
 COPY package.json bun.lock* ./
@@ -17,12 +24,10 @@ RUN bun install --frozen-lockfile
 COPY . .
 
 # Accept build arguments for Next.js public variables
-ARG NEXT_PUBLIC_ORGANIZATION_ID
-ARG NEXT_PUBLIC_BASE_URL
+ARG NEXT_PUBLIC_DYNAMIC_ENVIRONMENT_ID
 
 # Set build-time environment variables
-ENV NEXT_PUBLIC_ORGANIZATION_ID=$NEXT_PUBLIC_ORGANIZATION_ID
-ENV NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL
+ENV NEXT_PUBLIC_DYNAMIC_ENVIRONMENT_ID=$NEXT_PUBLIC_DYNAMIC_ENVIRONMENT_ID
 
 # Generate Prisma client
 RUN bunx prisma generate

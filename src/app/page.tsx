@@ -1,77 +1,56 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Auth, useTurnkey } from "@turnkey/sdk-react";
+import { DynamicWidget, useDynamicContext, useIsLoggedIn } from "@dynamic-labs/sdk-react-core";
 
 export default function Home() {
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
-  const { turnkey } = useTurnkey();
+  const { user } = useDynamicContext();
+  const isAuthenticated = useIsLoggedIn();
 
-  const onAuthSuccess = async () => {
-    setLoading(true);
-    try {
-      // Get the session from Turnkey after successful auth
-      const session = await turnkey?.getSession();
+  useEffect(() => {
+    const syncUser = async () => {
+      if (isAuthenticated && user) {
+        setLoading(true);
+        try {
+          // Sync user with your database
+          const response = await fetch("/api/auth/sync-user", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            credentials: "include",
+            body: JSON.stringify({
+              userId: user.userId,
+              email: user.email,
+              // Add any other user data you need
+            }),
+          });
 
-      if (!session) {
-        throw new Error("No session found after authentication");
+          if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.message || "Failed to sync user");
+          }
+
+          // Redirect to dashboard after successful sync
+          router.push("/dashboard");
+        } catch (error) {
+          console.error("Error syncing user:", error);
+          setErrorMessage(
+            "Authentication succeeded but user sync failed: " +
+              (error as Error).message
+          );
+        } finally {
+          setLoading(false);
+        }
       }
+    };
 
-      // Create/sync user in your database
-      const response = await fetch("/api/auth/sync-user", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        credentials: "include",
-        body: JSON.stringify({
-          organizationId: session.organizationId,
-          userId: session.userId,
-          // Add any other session data you need
-        }),
-      });
-
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || "Failed to sync user");
-      }
-
-      // Redirect to dashboard after successful sync
-      router.push("/dashboard");
-    } catch (error) {
-      console.error("Error in onAuthSuccess:", error);
-      setErrorMessage(
-        "Authentication succeeded but user sync failed: " +
-          (error as Error).message
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const onError = (errorMessage: string) => {
-    setErrorMessage(errorMessage);
-    setLoading(false);
-  };
-
-  // Configuration for the Auth component
-  const config = {
-    authConfig: {
-      emailEnabled: false,
-      passkeyEnabled: true,
-      phoneEnabled: false,
-      appleEnabled: false,
-      facebookEnabled: false,
-      googleEnabled: false,
-      walletEnabled: false,
-    },
-    configOrder: ["passkey"],
-    onAuthSuccess,
-    onError,
-  };
+    syncUser();
+  }, [isAuthenticated, user, router]);
 
   if (loading) {
     return (
@@ -89,15 +68,17 @@ export default function Home() {
       <div className="max-w-md w-full space-y-8">
         <div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            Welcome to Turnkey
+            Welcome to Dynamic NextJS App
           </h2>
           <p className="mt-2 text-center text-sm text-gray-600">
             Sign in or create your embedded wallet
           </p>
         </div>
 
-        {/* Turnkey Auth Component */}
-        <Auth {...config} />
+        {/* Dynamic Widget */}
+        <div className="flex justify-center">
+          <DynamicWidget />
+        </div>
 
         {/* Error Display */}
         {errorMessage && (

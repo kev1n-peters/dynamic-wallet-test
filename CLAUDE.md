@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Next.js application called "nextapp" that implements an embedded wallet system using Turnkey. It features:
+This is a Next.js application called "nextapp" that implements an embedded wallet system using Dynamic. It features:
 - Next.js 15 with App Router
 - TypeScript for type safety
 - Prisma ORM with PostgreSQL database
-- Turnkey SDK for wallet management
+- Dynamic SDK for wallet management and authentication
 - Docker containerization with Kubernetes deployment
 - Tilt for local development orchestration
 - Bun as the package manager and runtime
@@ -72,17 +72,17 @@ tilt trigger test
 ### Key Components
 
 1. **Authentication Flow** (`src/app/api/auth/`)
-   - Users authenticate via Turnkey passkeys
+   - Users authenticate via Dynamic's embedded authentication
    - JWT tokens stored in httpOnly cookies for session management
-   - Sub-organizations created per user in Turnkey
+   - Dynamic handles user authentication and wallet creation
 
-2. **Wallet Management** (`src/lib/turnkey-server.ts`)
-   - Server-side Turnkey client using API keys
-   - Creates sub-organizations with embedded wallets
-   - Manages wallet operations through Turnkey API
+2. **Wallet Management** 
+   - Dynamic SDK manages wallet connections and embedded wallets
+   - Wallets saved to database after connection
+   - Supports multiple wallet types through Dynamic's connectors
 
 3. **Database Schema** (`prisma/schema.prisma`)
-   - User model linked to Turnkey sub-organization IDs
+   - User model linked to Dynamic user IDs
    - Wallet model supporting multiple wallet types (EXTERNAL, EMBEDDED, SMART)
    - Cascade deletion for data integrity
 
@@ -92,9 +92,8 @@ tilt trigger test
    - Environment variables managed through K8s manifests
 
 ### API Routes Structure
-- `/api/auth/sync-user` - Syncs Turnkey authentication with database
+- `/api/auth/sync-user` - Syncs Dynamic authentication with database
 - `/api/wallets` - CRUD operations for user wallets
-- `/api/admin/delete-sub-organization` - Admin endpoint for cleanup
 - `/api/logout` - Session termination
 
 ### Development Workflow
@@ -116,10 +115,7 @@ Environment variables are managed through a `.env` file (not committed to git):
 2. **Fill in your actual values** in `.env`:
    - `DATABASE_URL` - PostgreSQL connection string (database name: nextapp)
    - `JWT_SECRET` - Secret key for JWT tokens (generate with `openssl rand -hex 64`)
-   - `TURNKEY_API_PUBLIC_KEY` - Turnkey API public key
-   - `TURNKEY_API_PRIVATE_KEY` - Turnkey API private key  
-   - `NEXT_PUBLIC_ORGANIZATION_ID` - Turnkey organization ID
-   - `NEXT_PUBLIC_BASE_URL` - Turnkey API base URL (default: https://api.turnkey.com)
+   - `NEXT_PUBLIC_DYNAMIC_ENVIRONMENT_ID` - Dynamic environment ID
 
 3. **Kubernetes Secret Creation**:
    - Tilt automatically creates a Kubernetes Secret from `.env`

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useTurnkey } from "@turnkey/sdk-react";
+import { useState, useEffect, useCallback } from "react";
+import { useDynamicContext, DynamicWidget, useIsLoggedIn } from "@dynamic-labs/sdk-react-core";
 import { useRouter } from "next/navigation";
 
 interface Wallet {
@@ -20,40 +20,17 @@ interface User {
   wallets: Wallet[];
 }
 
-interface TurnkeySession {
-  organizationId: string;
-  userId: string;
-  credentialUuid?: string;
-  sessionExpiry?: string;
-  publicKey?: string;
-}
-
 export default function Dashboard() {
-  const { turnkey, passkeyClient } = useTurnkey();
+  const { user: dynamicUser, handleLogOut, primaryWallet } = useDynamicContext();
+  const isAuthenticated = useIsLoggedIn();
   const router = useRouter();
 
   // State management
   const [user, setUser] = useState<User | null>(null);
-  const [session, setSession] = useState<TurnkeySession | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Load user session and data on component mount
-  useEffect(() => {
-    loadUserData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const loadUserData = async () => {
+  const loadUserData = useCallback(async () => {
     try {
-      // Get Turnkey session - await the promise and handle undefined
-      const turnkeySession = await turnkey?.getSession();
-      setSession(turnkeySession || null);
-
-      if (!turnkeySession) {
-        router.push("/");
-        return;
-      }
-
       // Fetch user data from our backend API
       const response = await fetch("/api/wallets", {
         credentials: "include", // Include JWT cookie
@@ -71,39 +48,25 @@ export default function Dashboard() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [router]);
 
-  // Create a new wallet via our backend
-  const createWallet = async () => {
-    if (!session?.organizationId) {
-      alert("No session found. Please log in again.");
+  // Load user data on component mount and when Dynamic wallet changes
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.push("/");
+      return;
+    }
+    loadUserData();
+  }, [isAuthenticated, primaryWallet, router, loadUserData]);
+
+  // Save Dynamic wallet to our database
+  const saveWallet = async () => {
+    if (!primaryWallet) {
+      alert("No wallet connected. Please connect a wallet first.");
       return;
     }
 
     try {
-      // Get a new wallet address from Turnkey using passkeyClient
-      const walletsResponse = await passkeyClient?.getWallets();
-      if (!walletsResponse?.wallets || walletsResponse.wallets.length === 0) {
-        alert("No Turnkey wallets found");
-        return;
-      }
-
-      const wallet = walletsResponse.wallets[0];
-      const accountsResponse = await passkeyClient?.getWalletAccounts({
-        organizationId: session.organizationId,
-        walletId: wallet.walletId,
-      });
-
-      if (
-        !accountsResponse?.accounts ||
-        accountsResponse.accounts.length === 0
-      ) {
-        alert("No accounts found");
-        return;
-      }
-
-      const address = accountsResponse.accounts[0].address;
-
       // Save to our database
       const response = await fetch("/api/wallets", {
         method: "POST",
@@ -112,38 +75,38 @@ export default function Dashboard() {
         },
         credentials: "include",
         body: JSON.stringify({
-          address,
+          address: primaryWallet.address,
           chainId: 1, // Ethereum mainnet
           walletType: "EMBEDDED",
-          label: "My Embedded Wallet",
+          label: `Dynamic Wallet (${primaryWallet.connector?.name || "Unknown"})`,
         }),
       });
 
       if (response.ok) {
         // Reload user data to show the new wallet
         await loadUserData();
-        alert("Wallet created successfully!");
+        alert("Wallet saved successfully!");
       } else {
         const error = await response.json();
-        alert("Failed to create wallet: " + error.error);
+        alert("Failed to save wallet: " + error.error);
       }
     } catch (error) {
-      console.error("Error creating wallet:", error);
-      alert("Failed to create wallet: " + (error as Error).message);
+      console.error("Error saving wallet:", error);
+      alert("Failed to save wallet: " + (error as Error).message);
     }
   };
 
   // Logout function
   const handleLogout = async () => {
     try {
-      // Use Turnkey's official logout method
-      await turnkey?.logout();
-
       // Clear our application session
       await fetch("/api/auth/logout", {
         method: "POST",
         credentials: "include",
       });
+
+      // Use Dynamic's logout
+      await handleLogOut();
 
       // Redirect to login
       router.push("/");
@@ -171,31 +134,44 @@ export default function Dashboard() {
             <div>
               <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
               <p className="text-gray-600">
-                Welcome back, {user?.name || user?.email || "User"}!
+                Welcome back, {user?.name || user?.email || dynamicUser?.email || "User"}!
               </p>
             </div>
-            <button
-              onClick={handleLogout}
-              className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md text-sm"
-            >
-              Logout
-            </button>
+            <div className="flex items-center space-x-4">
+              <DynamicWidget />
+              <button
+                onClick={handleLogout}
+                className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md text-sm"
+              >
+                Logout
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Session Info */}
-        {session && (
+        {/* Dynamic User Info */}
+        {dynamicUser && (
           <div className="bg-white shadow rounded-lg p-6 mb-6">
             <h2 className="text-lg font-medium text-gray-900 mb-4">
-              Session Info
+              Dynamic User Info
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
               <div>
-                <strong>Organization ID:</strong> {session.organizationId}
+                <strong>User ID:</strong> {dynamicUser.userId}
               </div>
               <div>
-                <strong>User ID:</strong> {session.userId}
+                <strong>Email:</strong> {dynamicUser.email || "N/A"}
               </div>
+              {primaryWallet && (
+                <>
+                  <div>
+                    <strong>Connected Wallet:</strong> {primaryWallet.address}
+                  </div>
+                  <div>
+                    <strong>Connector:</strong> {primaryWallet.connector?.name || "Unknown"}
+                  </div>
+                </>
+              )}
             </div>
           </div>
         )}
@@ -203,13 +179,15 @@ export default function Dashboard() {
         {/* Wallets Section */}
         <div className="bg-white shadow rounded-lg p-6">
           <div className="flex justify-between items-center mb-4">
-            <h2 className="text-lg font-medium text-gray-900">Your Wallets</h2>
-            <button
-              onClick={createWallet}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm"
-            >
-              Create Wallet
-            </button>
+            <h2 className="text-lg font-medium text-gray-900">Your Saved Wallets</h2>
+            {primaryWallet && (
+              <button
+                onClick={saveWallet}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm"
+              >
+                Save Connected Wallet
+              </button>
+            )}
           </div>
 
           {user?.wallets && user.wallets.length > 0 ? (
@@ -236,7 +214,7 @@ export default function Dashboard() {
             </div>
           ) : (
             <p className="text-gray-500">
-              No wallets found. Create your first wallet!
+              No saved wallets found. Connect a wallet and save it!
             </p>
           )}
         </div>

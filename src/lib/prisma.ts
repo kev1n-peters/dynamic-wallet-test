@@ -37,13 +37,13 @@ export async function getAuthenticatedUser(token: string) {
       throw new Error("Invalid token: missing userId");
     }
 
-    // Look up user in database to get their Turnkey sub-organization ID
+    // Look up user in database to get their Dynamic user ID
     const user = await prisma.user.findUnique({
       where: { id: userId },
       select: {
         id: true,
         email: true,
-        turnkeySubOrgId: true,
+        dynamicUserId: true,
         name: true,
       },
     });
@@ -52,8 +52,8 @@ export async function getAuthenticatedUser(token: string) {
       throw new Error("User not found");
     }
 
-    if (!user.turnkeySubOrgId) {
-      throw new Error("User not associated with a Turnkey sub-organization");
+    if (!user.dynamicUserId) {
+      throw new Error("User not associated with a Dynamic account");
     }
 
     return user;
@@ -71,7 +71,7 @@ export async function createUser(
   data: {
     email: string;
     name?: string;
-    turnkeySubOrgId: string;
+    dynamicUserId: string;
   }
 ) {
   // For user creation, we still need to verify the JWT was issued by our system
@@ -82,7 +82,7 @@ export async function createUser(
 
   try {
     jwt.verify(token, process.env.JWT_SECRET!);
-  } catch (error) {
+  } catch {
     throw new Error("Invalid or expired token");
   }
 
@@ -95,12 +95,12 @@ export async function createUser(
     throw new Error("User with this email already exists");
   }
 
-  // Create new user with Turnkey sub-organization ID
+  // Create new user with Dynamic user ID
   const user = await prisma.user.create({
     data: {
       email: data.email,
       name: data.name,
-      turnkeySubOrgId: data.turnkeySubOrgId,
+      dynamicUserId: data.dynamicUserId,
     },
   });
 

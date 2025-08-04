@@ -30,7 +30,7 @@ export async function GET(request: NextRequest) {
       // Handle specific authentication errors
       if (
         error.message.includes("token") ||
-        error.message.includes("Turnkey")
+        error.message.includes("Dynamic")
       ) {
         return NextResponse.json({ error: error.message }, { status: 401 });
       }
@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
       // Handle specific authentication errors
       if (
         error.message.includes("token") ||
-        error.message.includes("Turnkey")
+        error.message.includes("Dynamic")
       ) {
         return NextResponse.json({ error: error.message }, { status: 401 });
       }

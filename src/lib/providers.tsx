@@ -17,6 +17,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
           SuiWalletConnectors,
         ],
         initialAuthenticationMode: "connect-only",
+        // Note: multiWallet support is handled by our custom 
       }}
     >
       {children}

@@ -103,61 +103,85 @@ export default function Home() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-900 via-black to-green-900">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Setting up your account...</p>
+          <div className="animate-spin rounded-full h-16 w-16 border-4 border-transparent border-t-purple-400 border-r-green-400 mx-auto shadow-lg shadow-purple-500/25"></div>
+          <p className="mt-6 text-green-300 text-lg font-medium">
+            Setting up your account...
+          </p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="max-w-md w-full space-y-8">
-        <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            Dynamic demo
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-900 via-black to-green-900 relative overflow-hidden">
+      {/* Animated background particles */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute -inset-10 opacity-30">
+          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-purple-400 rounded-full animate-pulse"></div>
+          <div className="absolute top-3/4 right-1/4 w-1 h-1 bg-green-400 rounded-full animate-ping"></div>
+          <div className="absolute top-1/3 right-1/3 w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse delay-1000"></div>
+        </div>
+      </div>
+
+      <div className="max-w-md w-full space-y-8 relative z-10">
+        <div className="text-center">
+          <h2 className="mt-6 text-4xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-green-400 bg-clip-text text-transparent">
+            Dynamic Wallet Demo
           </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
-            Sign in or create your embedded wallet
-          </p>
         </div>
 
-        {/* Dynamic Widget */}
+        {/* Dynamic Widget Container */}
         <div className="flex justify-center">
-          <DynamicWidget />
+          <div className="p-1 rounded-xl bg-gradient-to-r from-purple-500 via-pink-500 to-green-500 shadow-lg shadow-purple-500/25">
+            <div className="bg-black rounded-lg p-4">
+              <DynamicWidget />
+            </div>
+          </div>
         </div>
 
         {/* Actions for unauthenticated users */}
         {!user && primaryWallet && (
-          <div className="space-y-4">
+          <div className="space-y-6">
             <div className="flex justify-center space-x-4">
               <button
                 onClick={authenticateUser}
                 disabled={isAuthenticating}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md"
+                className="relative px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-medium rounded-lg shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 border border-purple-500/50 hover:border-purple-400"
               >
-                {isAuthenticating ? "Authenticating..." : "Authenticate"}
+                <span className="relative z-10">
+                  {isAuthenticating ? "Authenticating..." : "Authenticate"}
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-600/80 to-pink-600/80 rounded-lg blur opacity-75 group-hover:opacity-100 transition-opacity"></div>
               </button>
               <button
                 onClick={signMessage}
                 disabled={signingMessage}
-                className="bg-green-600 hover:bg-green-700 disabled:bg-green-400 text-white px-4 py-2 rounded-md"
+                className="relative px-6 py-3 bg-gradient-to-r from-green-600 to-cyan-600 text-white font-medium rounded-lg shadow-lg shadow-green-500/25 hover:shadow-green-500/40 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 border border-green-500/50 hover:border-green-400"
               >
-                {signingMessage ? "Signing..." : "Sign Hello World"}
+                <span className="relative z-10">
+                  {signingMessage ? "Signing..." : "Sign Hello World"}
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-green-600/80 to-cyan-600/80 rounded-lg blur opacity-75 group-hover:opacity-100 transition-opacity"></div>
               </button>
             </div>
 
             {/* Display signature */}
             {signature && (
-              <div className="mt-4 p-4 bg-gray-100 rounded-md">
-                <h4 className="text-sm font-medium text-gray-900 mb-2">
-                  Signature:
-                </h4>
-                <p className="text-xs font-mono break-all text-gray-700">
-                  {signature}
-                </p>
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-green-500/20 rounded-xl blur"></div>
+                <div className="relative bg-black/80 backdrop-blur-sm border border-green-500/30 rounded-xl p-6 shadow-lg shadow-green-500/10">
+                  <h4 className="text-sm font-medium text-green-300 mb-3 flex items-center">
+                    <span className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></span>
+                    Signature:
+                  </h4>
+                  <div className="bg-black/50 rounded-lg p-4 border border-green-500/20">
+                    <p className="text-xs font-mono break-all text-green-100 leading-relaxed">
+                      {signature}
+                    </p>
+                  </div>
+                </div>
               </div>
             )}
           </div>
@@ -165,14 +189,20 @@ export default function Home() {
 
         {/* Error Display */}
         {errorMessage && (
-          <div className="rounded-md bg-red-50 p-4">
-            <div className="flex">
-              <div className="ml-3">
-                <h3 className="text-sm font-medium text-red-800">
-                  Authentication Error
-                </h3>
-                <div className="mt-2 text-sm text-red-700">
-                  <p>{errorMessage}</p>
+          <div className="relative">
+            <div className="absolute inset-0 bg-gradient-to-r from-red-500/20 to-pink-500/20 rounded-xl blur"></div>
+            <div className="relative bg-black/80 backdrop-blur-sm border border-red-500/30 rounded-xl p-6 shadow-lg shadow-red-500/10">
+              <div className="flex items-start">
+                <div className="flex-shrink-0">
+                  <div className="w-3 h-3 bg-red-400 rounded-full animate-pulse"></div>
+                </div>
+                <div className="ml-4">
+                  <h3 className="text-sm font-medium text-red-300">
+                    Authentication Error
+                  </h3>
+                  <div className="mt-2 text-sm text-red-100">
+                    <p>{errorMessage}</p>
+                  </div>
                 </div>
               </div>
             </div>

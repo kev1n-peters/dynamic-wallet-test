@@ -8,19 +8,49 @@ import {
   useIsLoggedIn,
   getAuthToken,
   useUserWallets,
+  useAuthenticateConnectedUser,
 } from "@dynamic-labs/sdk-react-core";
 
 export default function Home() {
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [signingMessage, setSigningMessage] = useState(false);
+  const [signature, setSignature] = useState<string | null>(null);
   const router = useRouter();
-  const { user } = useDynamicContext();
+  const { user, primaryWallet } = useDynamicContext();
   const isAuthenticated = useIsLoggedIn();
+  const { authenticateUser, isAuthenticating } = useAuthenticateConnectedUser();
 
   console.log(`isAuthenticated: ${isAuthenticated}`);
 
   const wallets = useUserWallets();
   console.log("User wallets:", wallets);
+
+  // Sign message function
+  const signMessage = async () => {
+    if (!primaryWallet) {
+      alert("No wallet connected. Please connect a wallet first.");
+      return;
+    }
+
+    try {
+      setSigningMessage(true);
+      setSignature(null); // Clear previous signature
+      setErrorMessage(""); // Clear any errors
+
+      // Sign the message
+      const message = "hello world";
+      const signedMessage = await primaryWallet.signMessage(message);
+
+      setSignature(signedMessage || "No signature returned");
+      console.log("Message signed successfully:", signedMessage);
+    } catch (error) {
+      console.error("Error signing message:", error);
+      setErrorMessage("Failed to sign message: " + (error as Error).message);
+    } finally {
+      setSigningMessage(false);
+    }
+  };
 
   useEffect(() => {
     const syncUser = async () => {
@@ -87,7 +117,7 @@ export default function Home() {
       <div className="max-w-md w-full space-y-8">
         <div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            Welcome to Dynamic NextJS App
+            Dynamic demo
           </h2>
           <p className="mt-2 text-center text-sm text-gray-600">
             Sign in or create your embedded wallet
@@ -98,6 +128,40 @@ export default function Home() {
         <div className="flex justify-center">
           <DynamicWidget />
         </div>
+
+        {/* Actions for unauthenticated users */}
+        {!user && primaryWallet && (
+          <div className="space-y-4">
+            <div className="flex justify-center space-x-4">
+              <button
+                onClick={authenticateUser}
+                disabled={isAuthenticating}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md"
+              >
+                {isAuthenticating ? "Authenticating..." : "Authenticate"}
+              </button>
+              <button
+                onClick={signMessage}
+                disabled={signingMessage}
+                className="bg-green-600 hover:bg-green-700 disabled:bg-green-400 text-white px-4 py-2 rounded-md"
+              >
+                {signingMessage ? "Signing..." : "Sign Hello World"}
+              </button>
+            </div>
+
+            {/* Display signature */}
+            {signature && (
+              <div className="mt-4 p-4 bg-gray-100 rounded-md">
+                <h4 className="text-sm font-medium text-gray-900 mb-2">
+                  Signature:
+                </h4>
+                <p className="text-xs font-mono break-all text-gray-700">
+                  {signature}
+                </p>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Error Display */}
         {errorMessage && (

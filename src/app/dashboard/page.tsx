@@ -193,7 +193,7 @@ export default function Dashboard() {
             <h2 className="text-lg font-medium text-gray-900 mb-4">
               Dynamic User Info
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-900">
               <div>
                 <strong>User ID:</strong> {dynamicUser.userId}
               </div>
@@ -245,51 +245,6 @@ export default function Dashboard() {
             </div>
           </div>
         )}
-
-        {/* Wallets Section */}
-        <div className="bg-white shadow rounded-lg p-6">
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-lg font-medium text-gray-900">
-              Your Saved Wallets
-            </h2>
-            {primaryWallet && (
-              <button
-                onClick={saveWallet}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm"
-              >
-                Save Connected Wallet
-              </button>
-            )}
-          </div>
-
-          {user?.wallets && user.wallets.length > 0 ? (
-            <div className="space-y-4">
-              {user.wallets.map((wallet) => (
-                <div key={wallet.id} className="border rounded-lg p-4">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <h3 className="font-medium text-gray-900">
-                        {wallet.label ||
-                          `Wallet ${wallet.address.slice(0, 8)}...`}
-                      </h3>
-                      <p className="text-sm text-gray-600 font-mono">
-                        {wallet.address}
-                      </p>
-                      <div className="flex space-x-4 mt-2 text-sm text-gray-500">
-                        <span>Chain ID: {wallet.chainId}</span>
-                        <span>Type: {wallet.walletType}</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="text-gray-500">
-              No saved wallets found. Connect a wallet and save it!
-            </p>
-          )}
-        </div>
       </div>
     </div>
   );

@@ -45,6 +45,10 @@ async function validateDynamicJWT(token: string): Promise<JwtPayload> {
 // POST /api/auth/sync-user - Sync user after Dynamic authentication
 export async function POST(request: NextRequest) {
   try {
+    // Parse request body
+    const body = await request.json();
+    const { useDb = false } = body; // Default to false for easier testing
+
     // Extract JWT from Authorization header
     const authHeader = request.headers.get("authorization");
     const token = authHeader?.startsWith("Bearer ")
@@ -88,25 +92,41 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if user already exists in our database
-    let user = await prisma.user.findUnique({
-      where: { dynamicUserId: userId },
-    });
+    let user;
 
-    if (!user) {
-      // Create new user in our database
-      user = await prisma.user.create({
-        data: {
-          dynamicUserId: userId,
-          email: email || null,
-        },
+    if (useDb) {
+      // Use database operations
+      console.log("Using database for user sync");
+
+      // Check if user already exists in our database
+      user = await prisma.user.findUnique({
+        where: { dynamicUserId: userId },
       });
-    } else if (email && user.email !== email) {
-      // Update email if it has changed
-      user = await prisma.user.update({
-        where: { id: user.id },
-        data: { email },
-      });
+
+      if (!user) {
+        // Create new user in our database
+        user = await prisma.user.create({
+          data: {
+            dynamicUserId: userId,
+            email: email || null,
+          },
+        });
+      } else if (email && user.email !== email) {
+        // Update email if it has changed
+        user = await prisma.user.update({
+          where: { id: user.id },
+          data: { email },
+        });
+      }
+    } else {
+      // Skip database, create user object from token data
+      console.log("Skipping database, using token data only");
+      user = {
+        id: userId, // Use Dynamic user ID as our ID when not using DB
+        dynamicUserId: userId,
+        email: email || null,
+        name: null,
+      };
     }
 
     // Generate JWT for our application session

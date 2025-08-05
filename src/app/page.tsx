@@ -2,7 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { DynamicWidget, useDynamicContext, useIsLoggedIn, getAuthToken } from "@dynamic-labs/sdk-react-core";
+import {
+  DynamicWidget,
+  useDynamicContext,
+  useIsLoggedIn,
+  getAuthToken,
+  useUserWallets,
+} from "@dynamic-labs/sdk-react-core";
 
 export default function Home() {
   const [errorMessage, setErrorMessage] = useState("");
@@ -11,6 +17,11 @@ export default function Home() {
   const { user } = useDynamicContext();
   const isAuthenticated = useIsLoggedIn();
 
+  console.log(`isAuthenticated: ${isAuthenticated}`);
+
+  const wallets = useUserWallets();
+  console.log("User wallets:", wallets);
+
   useEffect(() => {
     const syncUser = async () => {
       if (isAuthenticated && user) {
@@ -18,7 +29,7 @@ export default function Home() {
         try {
           // Get Dynamic's auth token
           const authToken = getAuthToken();
-          
+
           if (!authToken) {
             throw new Error("Failed to get authentication token from Dynamic");
           }
@@ -28,7 +39,7 @@ export default function Home() {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              "Authorization": `Bearer ${authToken}`,
+              Authorization: `Bearer ${authToken}`,
             },
             credentials: "include",
             body: JSON.stringify({

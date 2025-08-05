@@ -6,12 +6,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "analyze": "ANALYZE=true next build",
+    "analyze:server": "BUNDLE_ANALYZE=server next build",
+    "analyze:browser": "BUNDLE_ANALYZE=browser next build"
   },
   "dependencies": {
     "@dynamic-labs/ethereum": "^4.25.9",
     "@dynamic-labs/sdk-react-core": "^4.25.9",
     "@dynamic-labs/solana": "^4.25.9",
+    "@dynamic-labs/sui": "^4.25.9",
+    "@noble/curves": "^1.9.6",
     "@noble/hashes": "^1.8.0",
     "@prisma/client": "^6.13.0",
     "crypto-browserify": "^3.12.1",
@@ -27,6 +32,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@next/bundle-analyzer": "^15.4.5",
     "@tailwindcss/postcss": "^4",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^20",

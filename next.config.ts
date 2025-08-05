@@ -1,29 +1,52 @@
 import type { NextConfig } from "next";
 
+// Bundle analyzer setup
+const withBundleAnalyzer = require('@next/bundle-analyzer')({
+  enabled: process.env.ANALYZE === 'true',
+})
+
 const nextConfig: NextConfig = {
-  // No standalone output - regular Next.js build for development
-  // Enable source maps for debugging
-  productionBrowserSourceMaps: true,
+  // Production optimizations
+  compress: true,
+  productionBrowserSourceMaps: false,
 
-  // Webpack configuration for debugging
-  webpack: (config) => {
-    // Better source maps for debugging
-    config.devtool = "eval-source-map";
-
-    // Disable minification for readable code
-    config.optimization = {
-      ...config.optimization,
-      minimize: false,
-    };
-
-    // Add polyfill externals for Dynamic
+  // Webpack configuration
+  webpack: (config, { dev }) => {
+    // Add polyfill externals for Dynamic (required for Dynamic to work)
     config.externals.push("pino-pretty", "lokijs", "encoding");
+
+    // Development-specific configurations
+    if (dev) {
+      // Better source maps for debugging in development
+      config.devtool = "eval-source-map";
+    }
+
+    // Production-specific optimizations
+    if (!dev) {
+      // Ensure minification is enabled in production
+      config.optimization = {
+        ...config.optimization,
+        minimize: true,
+      };
+    }
 
     return config;
   },
 
-  // Development specific settings
-  compress: false,
+  // Performance optimizations
+  experimental: {
+    // Optimize Dynamic package imports
+    optimizePackageImports: [
+      "@dynamic-labs/sdk-react-core",
+      "@dynamic-labs/ethereum",
+      "@dynamic-labs/solana",
+      "@dynamic-labs/sui"
+    ],
+  },
+
+  // Output configuration for different deployment scenarios
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
 };
 
-export default nextConfig;
+// Export with bundle analyzer
+export default withBundleAnalyzer(nextConfig);

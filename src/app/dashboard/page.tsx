@@ -1,7 +1,11 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { useDynamicContext, DynamicWidget, useIsLoggedIn } from "@dynamic-labs/sdk-react-core";
+import {
+  useDynamicContext,
+  DynamicWidget,
+  useIsLoggedIn,
+} from "@dynamic-labs/sdk-react-core";
 import { useRouter } from "next/navigation";
 
 interface Wallet {
@@ -21,13 +25,19 @@ interface User {
 }
 
 export default function Dashboard() {
-  const { user: dynamicUser, handleLogOut, primaryWallet } = useDynamicContext();
+  const {
+    user: dynamicUser,
+    handleLogOut,
+    primaryWallet,
+  } = useDynamicContext();
   const isAuthenticated = useIsLoggedIn();
   const router = useRouter();
 
   // State management
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [signingMessage, setSigningMessage] = useState(false);
+  const [signature, setSignature] = useState<string | null>(null);
 
   const loadUserData = useCallback(async () => {
     try {
@@ -78,7 +88,9 @@ export default function Dashboard() {
           address: primaryWallet.address,
           chainId: 1, // Ethereum mainnet
           walletType: "EMBEDDED",
-          label: `Dynamic Wallet (${primaryWallet.connector?.name || "Unknown"})`,
+          label: `Dynamic Wallet (${
+            primaryWallet.connector?.name || "Unknown"
+          })`,
         }),
       });
 
@@ -93,6 +105,31 @@ export default function Dashboard() {
     } catch (error) {
       console.error("Error saving wallet:", error);
       alert("Failed to save wallet: " + (error as Error).message);
+    }
+  };
+
+  // Sign message function
+  const signMessage = async () => {
+    if (!primaryWallet) {
+      alert("No wallet connected. Please connect a wallet first.");
+      return;
+    }
+
+    try {
+      setSigningMessage(true);
+      setSignature(null); // Clear previous signature
+
+      // Sign the message
+      const message = "hello world";
+      const signedMessage = await primaryWallet.signMessage(message);
+
+      setSignature(signedMessage || "No signature returned");
+      console.log("Message signed successfully:", signedMessage);
+    } catch (error) {
+      console.error("Error signing message:", error);
+      alert("Failed to sign message: " + (error as Error).message);
+    } finally {
+      setSigningMessage(false);
     }
   };
 
@@ -134,7 +171,8 @@ export default function Dashboard() {
             <div>
               <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
               <p className="text-gray-600">
-                Welcome back, {user?.name || user?.email || dynamicUser?.email || "User"}!
+                Welcome back,{" "}
+                {user?.name || user?.email || dynamicUser?.email || "User"}!
               </p>
             </div>
             <div className="flex items-center space-x-4">
@@ -168,9 +206,41 @@ export default function Dashboard() {
                     <strong>Connected Wallet:</strong> {primaryWallet.address}
                   </div>
                   <div>
-                    <strong>Connector:</strong> {primaryWallet.connector?.name || "Unknown"}
+                    <strong>Connector:</strong>{" "}
+                    {primaryWallet.connector?.name || "Unknown"}
                   </div>
                 </>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Wallet Actions */}
+        {primaryWallet && (
+          <div className="bg-white shadow rounded-lg p-6 mb-6">
+            <h2 className="text-lg font-medium text-gray-900 mb-4">
+              Wallet Actions
+            </h2>
+            <div className="space-y-4">
+              <div>
+                <button
+                  onClick={signMessage}
+                  disabled={signingMessage}
+                  className="bg-green-600 hover:bg-green-700 disabled:bg-green-400 text-white px-4 py-2 rounded-md text-sm"
+                >
+                  {signingMessage ? "Signing..." : "Sign 'hello world'"}
+                </button>
+              </div>
+
+              {signature && (
+                <div className="mt-4">
+                  <h3 className="text-sm font-medium text-gray-900 mb-2">
+                    Signature:
+                  </h3>
+                  <div className="bg-gray-100 p-3 rounded-md">
+                    <code className="text-xs break-all">{signature}</code>
+                  </div>
+                </div>
               )}
             </div>
           </div>
@@ -179,7 +249,9 @@ export default function Dashboard() {
         {/* Wallets Section */}
         <div className="bg-white shadow rounded-lg p-6">
           <div className="flex justify-between items-center mb-4">
-            <h2 className="text-lg font-medium text-gray-900">Your Saved Wallets</h2>
+            <h2 className="text-lg font-medium text-gray-900">
+              Your Saved Wallets
+            </h2>
             {primaryWallet && (
               <button
                 onClick={saveWallet}
